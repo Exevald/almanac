@@ -1,0 +1,676 @@
+[
+  {
+    "id": "network-edge-access",
+    "module": 1,
+    "weeks": [
+      1,
+      3
+    ],
+    "title": "Граница сети и последний участок до дома",
+    "summary": "Конечные хосты, сеть доступа и разделение общей среды на примере кабеля, DSL и оптики.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 1,
+        "start": 3600,
+        "end": 4800
+      }
+    ]
+  },
+  {
+    "id": "network-app-architecture",
+    "module": 1,
+    "weeks": [
+      1
+    ],
+    "title": "Сетевое приложение: клиент, сервер и сокет",
+    "summary": "От архитектуры client–server и P2P до процессов, портов и требований приложения к транспортному сервису.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 2,
+        "start": 0,
+        "end": 1080
+      }
+    ]
+  },
+  {
+    "id": "wireless-signal",
+    "module": 1,
+    "weeks": [
+      3
+    ],
+    "title": "Радиоканал: шум, ошибки и модуляция",
+    "summary": "Почему высокий битрейт требует чистого эфира и как выбор сигнального созвездия меняет устойчивость связи.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 900,
+        "end": 1500
+      }
+    ]
+  },
+  {
+    "id": "vlan-isolation",
+    "module": 2,
+    "weeks": [
+      7
+    ],
+    "title": "VLAN: один коммутатор, несколько сетей",
+    "summary": "Зачем делить широковещательный домен, как назначают порты и что передаёт тег 802.1Q.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 0,
+        "end": 430
+      }
+    ]
+  },
+  {
+    "id": "vxlan-overlay",
+    "module": 2,
+    "weeks": [
+      7
+    ],
+    "title": "VXLAN: Ethernet поверх IP",
+    "summary": "Как соединяют сегменты L2 через IP-сеть и почему для дата-центров понадобилось больше идентификаторов.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 430,
+        "end": 830
+      }
+    ]
+  },
+  {
+    "id": "spanning-tree-loops",
+    "module": 2,
+    "weeks": [
+      7
+    ],
+    "title": "Петля в Ethernet и цена резервного линка",
+    "summary": "Почему кадр может бесконечно ходить по кольцу и как протоколы дерева устраняют петли.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 830,
+        "end": 1050
+      }
+    ]
+  },
+  {
+    "id": "dhcp-arp-first-hop",
+    "module": 3,
+    "weeks": [
+      9,
+      10
+    ],
+    "title": "Первый IP-пакет: DHCP, ARP и шлюз",
+    "summary": "Как хост получает сетевые параметры и выбирает MAC-адрес для первого кадра.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 3900,
+        "end": 4200
+      }
+    ]
+  },
+  {
+    "id": "icmp-diagnostics",
+    "module": 3,
+    "weeks": [
+      10
+    ],
+    "title": "ICMP: как сеть сообщает об ошибках",
+    "summary": "От Echo Request до Time Exceeded: читаем сообщения сетевого уровня и объясняем работу ping и traceroute.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 6,
+        "start": 0,
+        "end": 180
+      }
+    ]
+  },
+  {
+    "id": "transport-multiplexing-udp",
+    "module": 4,
+    "weeks": [
+      13,
+      14
+    ],
+    "title": "Порты, демультиплексирование и UDP",
+    "summary": "Как транспорт доставляет сегмент нужному процессу и какие гарантии даёт дейтаграммный сервис.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 4,
+        "start": 840,
+        "end": 2100
+      }
+    ]
+  },
+  {
+    "id": "reliable-data-transfer",
+    "module": 4,
+    "weeks": [
+      15
+    ],
+    "title": "Как строят надёжную доставку",
+    "summary": "Контроль ошибок, ACK, номера, таймеры и переход от stop-and-wait к конвейеру.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 4,
+        "start": 2100,
+        "end": 4050
+      }
+    ]
+  },
+  {
+    "id": "sliding-window-arq",
+    "module": 4,
+    "weeks": [
+      15
+    ],
+    "title": "Go-Back-N и Selective Repeat",
+    "summary": "Две стратегии подтверждения и повторной передачи при нескольких пакетах в полёте.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 4,
+        "start": 4050,
+        "end": 4700
+      }
+    ]
+  },
+  {
+    "id": "tcp-sequence-ack",
+    "module": 4,
+    "weeks": [
+      16
+    ],
+    "title": "TCP: байтовые номера и накопительные ACK",
+    "summary": "Как последовательные номера, RTT и быстрый повтор помогают восстанавливать потерянные данные.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 5,
+        "start": 0,
+        "end": 1800
+      }
+    ]
+  },
+  {
+    "id": "tcp-flow-congestion",
+    "module": 4,
+    "weeks": [
+      17
+    ],
+    "title": "TCP: окно получателя и перегрузка сети",
+    "summary": "Почему rwnd и cwnd ограничивают отправителя по разным причинам.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 5,
+        "start": 1800,
+        "end": 4500
+      }
+    ]
+  },
+  {
+    "id": "dns-hierarchy-resolution",
+    "module": 5,
+    "weeks": [
+      18
+    ],
+    "title": "DNS: от имени к адресу через иерархию",
+    "summary": "Рекурсивный резолвер, корневые, TLD и авторитетные серверы; зачем нужен TTL кеша.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 3,
+        "start": 0,
+        "end": 1200
+      }
+    ]
+  },
+  {
+    "id": "dns-records-transport",
+    "module": 5,
+    "weeks": [
+      18
+    ],
+    "title": "DNS-записи и транспорт запроса",
+    "summary": "A, AAAA, CNAME, MX, флаги ответа и случаи перехода с UDP на TCP.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 3,
+        "start": 1200,
+        "end": 2100
+      }
+    ]
+  },
+  {
+    "id": "http-request-response",
+    "module": 5,
+    "weeks": [
+      19
+    ],
+    "title": "HTTP: запрос, ответ и время загрузки",
+    "summary": "Как прочитать сообщение HTTP и почему RTT, соединения и состояние влияют на веб-приложение.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 2,
+        "start": 1450,
+        "end": 2700
+      }
+    ]
+  },
+  {
+    "id": "http-cookies-cache",
+    "module": 5,
+    "weeks": [
+      19
+    ],
+    "title": "Состояние и кеширование в вебе",
+    "summary": "Как cookies связывают запросы, а кеш и условные запросы уменьшают задержку и нагрузку.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 2,
+        "start": 2850,
+        "end": 4500
+      }
+    ]
+  },
+  {
+    "id": "smtp-message-path",
+    "module": 5,
+    "weeks": [
+      20
+    ],
+    "title": "Путь письма: клиент, SMTP и MIME",
+    "summary": "Очереди почтовых серверов, обмен SMTP-командами и представление вложений.",
+    "minutes": 3,
+    "lectures": [
+      {
+        "number": 2,
+        "start": 4500,
+        "end": 5250
+      }
+    ]
+  },
+  {
+    "id": "routing-algorithms",
+    "module": 6,
+    "weeks": [
+      21
+    ],
+    "title": "Как маршрутизаторы находят путь",
+    "summary": "Сравнение дистанционно-векторного и канального подходов на понятной топологии.",
+    "minutes": 4,
+    "basis": "books",
+    "books": [
+      "Kurose & Ross, Computer Networking, гл. 5",
+      "Tanenbaum et al., Компьютерные сети, гл. 5"
+    ],
+    "lectures": []
+  },
+  {
+    "id": "ospf-lsdb-spf",
+    "module": 6,
+    "weeks": [
+      22,
+      23
+    ],
+    "title": "OSPF: от соседства к кратчайшему пути",
+    "summary": "Hello, LSA, LSDB и SPF как последовательные шаги построения маршрута.",
+    "minutes": 4,
+    "basis": "books",
+    "books": [
+      "John T. Moy, OSPF: Anatomy of an Internet Routing Protocol",
+      "Kurose & Ross, Computer Networking, гл. 5"
+    ],
+    "lectures": []
+  },
+  {
+    "id": "bgp-as-path",
+    "module": 7,
+    "weeks": [
+      26,
+      27
+    ],
+    "title": "BGP: маршрут между автономными системами",
+    "summary": "Анонсы префиксов, AS_PATH и выбор маршрута с учётом политики.",
+    "minutes": 4,
+    "basis": "books",
+    "books": [
+      "Kurose & Ross, Computer Networking, гл. 5",
+      "Jeff Doyle, Routing TCP/IP, Volume II, BGP"
+    ],
+    "lectures": []
+  },
+  {
+    "id": "bgp-policy",
+    "module": 7,
+    "weeks": [
+      28,
+      29
+    ],
+    "title": "Политика BGP: чей трафик нести",
+    "summary": "Экспорт маршрутов, local preference, eBGP/iBGP и route reflectors.",
+    "minutes": 4,
+    "basis": "books",
+    "books": [
+      "Jeff Doyle, Routing TCP/IP, Volume II, BGP",
+      "Kurose & Ross, Computer Networking, гл. 5"
+    ],
+    "lectures": []
+  },
+  {
+    "id": "security-threat-model",
+    "module": 8,
+    "weeks": [
+      31,
+      32
+    ],
+    "title": "Что именно защищает сетевая криптография",
+    "summary": "Подслушивание, подмена и перехват как разные угрозы; зачем нужны конфиденциальность, целостность и аутентификация.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 10,
+        "start": 0,
+        "end": 1200
+      }
+    ]
+  },
+  {
+    "id": "authentication-signatures",
+    "module": 8,
+    "weeks": [
+      32,
+      33
+    ],
+    "title": "Подлинность: challenge, подпись и сертификат",
+    "summary": "Почему IP-адрес и пароль в одном пакете недостаточны и как проверять связь ключа с владельцем.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 10,
+        "start": 1200,
+        "end": 3000
+      }
+    ]
+  },
+  {
+    "id": "tls-protected-session",
+    "module": 8,
+    "weeks": [
+      33
+    ],
+    "title": "TLS: как появляется защищённая сессия",
+    "summary": "Сертификат сервера, согласование ключей, шифрование записей и место TLS в вебе.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 10,
+        "start": 3000,
+        "end": 3780
+      }
+    ]
+  },
+  {
+    "id": "ipsec-vpn",
+    "module": 8,
+    "weeks": [
+      34
+    ],
+    "title": "IPsec: защищённый путь между сетями",
+    "summary": "ESP, Security Association, выбор трафика и настройка ключей для филиального VPN.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 11,
+        "start": 0,
+        "end": 1500
+      }
+    ]
+  },
+  {
+    "id": "wifi-mobile-auth",
+    "module": 8,
+    "weeks": [
+      34
+    ],
+    "title": "Аутентификация в Wi-Fi и мобильной сети",
+    "summary": "Как доступ к среде, EAP и абонентские данные связывают устройство с разрешённым пользователем.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 11,
+        "start": 2040,
+        "end": 3150
+      }
+    ]
+  },
+  {
+    "id": "firewall-ids-ips",
+    "module": 8,
+    "weeks": [
+      35
+    ],
+    "title": "Фильтрация и обнаружение атак",
+    "summary": "ACL, stateful firewall, шлюз приложения и отличие IDS от IPS.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 11,
+        "start": 3150,
+        "end": 4020
+      }
+    ]
+  },
+  {
+    "id": "wifi-medium-access",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Общий радиоэфир: CSMA/CA и скрытый узел",
+    "summary": "Почему Wi-Fi избегает коллизий, как работает случайное ожидание и зачем нужны подтверждения кадров.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 1200,
+        "end": 1450
+      },
+      {
+        "number": 8,
+        "start": 2100,
+        "end": 2400
+      }
+    ]
+  },
+  {
+    "id": "wifi-association",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Как устройство находит сеть Wi-Fi",
+    "summary": "Beacon, пассивное и активное сканирование, ассоциация и получение IP-адреса.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 1800,
+        "end": 2100
+      }
+    ]
+  },
+  {
+    "id": "mobile-core",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Внутри 4G: базовая станция и пакетное ядро",
+    "summary": "Роли UE, eNodeB, MME, HSS и шлюзов в доставке мобильного IP-трафика.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 3000,
+        "end": 3900
+      }
+    ]
+  },
+  {
+    "id": "mobile-network-roaming",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Роуминг: домашняя и посещаемая сети",
+    "summary": "Как абонент сохраняет идентичность при переходе к другому оператору и как сеть находит его текущее положение.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 9,
+        "start": 0,
+        "end": 780
+      }
+    ]
+  },
+  {
+    "id": "mobile-handover",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Туннели и handover в мобильной сети",
+    "summary": "Путь пакета через мобильное ядро, непрямая маршрутизация и переключение между базовыми станциями.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 9,
+        "start": 780,
+        "end": 1543
+      }
+    ]
+  },
+  {
+    "id": "video-streaming-buffer",
+    "module": 9,
+    "weeks": [
+      37
+    ],
+    "title": "Видеопоток: буфер, джиттер и адаптация качества",
+    "summary": "Почему видео не воспроизводят сразу по приходу пакета и как клиент выбирает битрейт.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 3,
+        "start": 3600,
+        "end": 4500
+      }
+    ]
+  },
+  {
+    "id": "snmp-observability",
+    "module": 9,
+    "weeks": [
+      38
+    ],
+    "title": "SNMP: наблюдаем сеть через агента и MIB",
+    "summary": "Управляющий сервер, опрос, traps и иерархические идентификаторы параметров.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 6,
+        "start": 180,
+        "end": 840
+      }
+    ]
+  },
+  {
+    "id": "netconf-yang",
+    "module": 9,
+    "weeks": [
+      38
+    ],
+    "title": "NETCONF и YANG: сеть как управляемая модель",
+    "summary": "Почему для сложной конфигурации важны структурированные данные и атомарное применение изменений.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 6,
+        "start": 840,
+        "end": 1179
+      }
+    ]
+  },
+  {
+    "id": "mpls-labels",
+    "module": 9,
+    "weeks": [
+      38
+    ],
+    "title": "MPLS: пересылка по меткам",
+    "summary": "Положение между L2 и L3, стек меток, сервисы и управление путём трафика.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 1050,
+        "end": 2400
+      }
+    ]
+  },
+  {
+    "id": "datacenter-fabric",
+    "module": 10,
+    "weeks": [
+      39,
+      40
+    ],
+    "title": "Сеть дата-центра как инженерная система",
+    "summary": "От питания и охлаждения до стоек, leaf–spine-фабрики и путей серверного трафика.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 2400,
+        "end": 3900
+      }
+    ]
+  },
+  {
+    "id": "web-request-journey",
+    "module": 10,
+    "weeks": [
+      39,
+      40
+    ],
+    "title": "Путь одного запроса: от DHCP до страницы",
+    "summary": "Собираем DHCP, ARP, DNS, маршрутизацию, TCP и HTTP в единую причинную цепочку.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 3900,
+        "end": 4388
+      }
+    ]
+  }
+]
