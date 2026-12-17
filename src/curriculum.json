@@ -1,0 +1,466 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Основы сетей и физическая передача",
+      "weeks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Ethernet и канальный уровень",
+      "weeks": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": 3,
+      "title": "IP, адресация и пересылка пакетов",
+      "weeks": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Транспортные протоколы",
+      "weeks": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Прикладные протоколы",
+      "weeks": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Алгоритмы маршрутизации и OSPF",
+      "weeks": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": 7,
+      "title": "BGP и междоменная маршрутизация",
+      "weeks": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Сетевая безопасность",
+      "weeks": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Беспроводные сети, multicast, QoS и SDN",
+      "weeks": [
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Итоговый инженерный проект",
+      "weeks": [
+        39,
+        40
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "number": 1,
+      "title": "Архитектура сети и инкапсуляция",
+      "module": 1,
+      "reading": "Kurose §1.1–1.5; Tanenbaum §1.5–1.6",
+      "theory": "OSI и модель TCP/IP; протокол и служба; network edge/core; инкапсуляция/декапсуляция.",
+      "practice": "На macOS посмотреть интерфейсы, шлюз, DNS и маршруты; выполнить ping, traceroute и dig; захватить собственный трафик в Wireshark.",
+      "check": "Показать путь одного пакета и объяснить, какие заголовки добавляют разные уровни. Не путать адрес конечного назначения и next hop."
+    },
+    {
+      "number": 2,
+      "title": "Коммутация и задержки",
+      "module": 1,
+      "reading": "Kurose §1.3–1.4; Tanenbaum §1.2–1.4",
+      "theory": "Packet switching vs circuit switching; store-and-forward; processing, queueing, transmission и propagation delay; RTT, throughput, loss.",
+      "practice": "Посчитать end-to-end delay для 2–3 топологий; сравнить ping/traceroute; смоделировать очередь при заданной скорости канала.",
+      "check": "Отдельно рассчитать L/R и d/s; объяснить, почему RTT не равен только времени распространения."
+    },
+    {
+      "number": 3,
+      "title": "Физический уровень и каналы",
+      "module": 1,
+      "reading": "Tanenbaum §2.1–2.4; Kurose §1.2.1–1.2.2",
+      "theory": "Медь, оптика, беспроводная среда; затухание и помехи; сигнал/символ/бит; модуляция; теоремы Найквиста и Шеннона.",
+      "practice": "Решить задачи на битрейт и пропускную способность, смоделировать канал с ограниченной скоростью и задержкой (позже — tc/netem в Linux).",
+      "check": "Объяснить отличие bitrate, baud rate, bandwidth и throughput, ограничения теоретических формул."
+    },
+    {
+      "number": 4,
+      "title": "Кадры, ошибки, CRC и ARQ",
+      "module": 1,
+      "reading": "Tanenbaum §3.1–3.4; Kurose §6.1–6.2",
+      "theory": "Framing; parity, checksum и CRC; error detection/correction; stop-and-wait и sliding window на канальном уровне.",
+      "practice": "Реализовать CRC (Go/Python) и модель передачи кадров с потерями/ошибками и повторными отправками.",
+      "check": "Инъецировать ошибку в данные и показать, как контрольная сумма/CRC её обнаруживает; объяснить вероятность необнаруженной ошибки."
+    },
+    {
+      "number": 5,
+      "title": "Ethernet и MAC",
+      "module": 2,
+      "reading": "Tanenbaum §4.1–4.3; Kurose §6.3–6.4.2",
+      "theory": "Формат Ethernet-кадра, MAC, unicast/multicast/broadcast, MAC-подуровень и разделяемая среда.",
+      "practice": "Захватить Ethernet-трафик; разобрать поля кадра; построить простой стенд хост–коммутатор–хост.",
+      "check": "Показать различие источника/назначения MAC и IP; объяснить роль FCS и MTU."
+    },
+    {
+      "number": 6,
+      "title": "Обучение коммутатора и широковещание",
+      "module": 2,
+      "reading": "Tanenbaum §4.7.1–4.7.2, §4.7.4; Kurose §6.4.3",
+      "theory": "Forwarding/filtering, MAC address table, flooding, broadcast domain и collision domain.",
+      "practice": "Создать тестовую виртуальную LAN с 3 хостами и коммутатором; сравнить кадры до и после обучения MAC.",
+      "check": "Предсказать содержимое MAC-таблицы и направление кадра после последовательности отправок."
+    },
+    {
+      "number": 7,
+      "title": "VLAN, 802.1Q и предотвращение петель",
+      "module": 2,
+      "reading": "Tanenbaum §4.7.3, §4.7.5; Kurose §6.4.4",
+      "theory": "Сетевые петли, STP, 802.1Q, tagged/untagged traffic, разделение broadcast-доменов.",
+      "practice": "Создать VLAN 10/20; продемонстрировать изоляцию и маршрутизацию между VLAN; моделировать петлю только в контролируемом стенде.",
+      "check": "Объяснить, почему VLAN не обеспечивает межсетевую маршрутизацию и чем опасны L2-петли."
+    },
+    {
+      "number": 8,
+      "title": "ARP и диагностика локальной сети",
+      "module": 2,
+      "reading": "Kurose §6.4.1, §6.7; Tanenbaum §4.7",
+      "theory": "ARP, локальная доставка vs доставка через шлюз, ARP-кеш, взаимодействие L2 и L3.",
+      "practice": "Очистить/просмотреть ARP-кеш тестового узла; сравнить ARP для локального и внешнего адреса; разобрать искусственную неисправность.",
+      "check": "Объяснить, почему для удалённого IP-адреса определяется MAC ближайшего маршрутизатора, а не удалённого сервера."
+    },
+    {
+      "number": 9,
+      "title": "IPv4, CIDR и планирование адресов",
+      "module": 3,
+      "reading": "Kurose §4.3.1–4.3.2; Tanenbaum §5.7.1–5.7.2; Moy гл. 1",
+      "theory": "IPv4 header, маска, CIDR/VLSM, сетевая и хостовая часть адреса, агрегация префиксов.",
+      "practice": "Спроектировать адресацию для 3 отделов, серверного сегмента и соединений роутеров; проверить отсутствие пересечений.",
+      "check": "Без подсказок определять network/broadcast/range и обосновать суммаризацию маршрутов."
+    },
+    {
+      "number": 10,
+      "title": "Маршруты, LPM и ICMP",
+      "module": 3,
+      "reading": "Kurose §4.1–4.3, §5.6; Tanenbaum §5.5, §5.7.4",
+      "theory": "Forwarding vs routing; RIB/FIB как инженерные понятия; Longest Prefix Match; TTL, ICMP; типовые ошибки доставки.",
+      "practice": "Поднять 3 Linux-роутера/namespace; прописать статические маршруты; проследить TTL и ICMP Time Exceeded.",
+      "check": "Для нескольких overlapping prefixes предсказать следующий hop; объяснить результат traceroute."
+    },
+    {
+      "number": 11,
+      "title": "IPv6 и MTU",
+      "module": 3,
+      "reading": "Kurose §4.3.4; Tanenbaum §5.5.6, §5.7.3; Moy §1.3 (исторический обзор)",
+      "theory": "IPv6 header, адреса, link-local, NDP, Router Advertisement, Hop Limit, MTU и Path MTU Discovery.",
+      "practice": "Настроить 2–3 узла с IPv6; исследовать ICMPv6/NDP; проверить прохождение пакетов при ограничении MTU.",
+      "check": "Объяснить, чем NDP отличается от ARP и где выполняется фрагментация для IPv4/IPv6."
+    },
+    {
+      "number": 12,
+      "title": "NAT, PAT и DHCP",
+      "module": 3,
+      "reading": "Kurose §4.3.3, §6.7.1; Doyle гл. 10–11 (по необходимости)",
+      "theory": "SNAT/DNAT, PAT, таблица трансляций, DHCP-процесс, проблемы входящих соединений и IPv4/IPv6 interop.",
+      "practice": "Настроить NAT в Linux; организовать доступ из частной сети; просмотреть conntrack и обмен DHCP (в стенде).",
+      "check": "Сопоставить 5-tuple до и после трансляции; не путать NAT и firewall."
+    },
+    {
+      "number": 13,
+      "title": "Сокеты, TCP и UDP",
+      "module": 4,
+      "reading": "Kurose §3.1–3.3; Tanenbaum §6.1, §6.4",
+      "theory": "Демультиплексирование, порты, socket API, connection-oriented vs connectionless, UDP checksum.",
+      "practice": "Написать эхо-сервер/клиент на Go или Python поверх TCP и UDP; сравнить захваты.",
+      "check": "Объяснить, что именно TCP гарантирует приложению и почему UDP полезен без встроенной надёжности."
+    },
+    {
+      "number": 14,
+      "title": "Надёжная доставка и sliding window",
+      "module": 4,
+      "reading": "Kurose §3.4; Tanenbaum §6.2",
+      "theory": "Sequence numbers, ACK, timeouts, pipelining, Go-Back-N и Selective Repeat.",
+      "practice": "Реализовать упрощённый reliable UDP с ACK/таймаутом; добавить окно и инъекцию потерь.",
+      "check": "На примере потери каждого 4-го пакета сравнить поведение GBN и SR."
+    },
+    {
+      "number": 15,
+      "title": "Механика TCP-соединения",
+      "module": 4,
+      "reading": "Kurose §3.5; Tanenbaum §6.5.1–6.5.9",
+      "theory": "Three-way handshake, states, seq/ack, retransmission, RTO, receive window, FIN/RST, TIME_WAIT.",
+      "practice": "Снять TCP-handshake; смоделировать потерю сегмента; исследовать закрытие соединения и состояния сокетов.",
+      "check": "Пошагово объяснить одну TCP-трассу, включая SYN/SYN-ACK/ACK и изменение номеров."
+    },
+    {
+      "number": 16,
+      "title": "Управление перегрузкой TCP",
+      "module": 4,
+      "reading": "Kurose §3.6–3.7; Tanenbaum §6.3, §6.5.10–6.5.11",
+      "theory": "Congestion vs flow control; cwnd/rwnd, slow start, AIMD, fast retransmit/recovery, CUBIC.",
+      "practice": "С помощью Linux tc/netem моделировать потери и задержки; измерить iperf3 throughput и RTT.",
+      "check": "Сопоставить влияние receive window, congestion window и packet loss на полезную скорость."
+    },
+    {
+      "number": 17,
+      "title": "QUIC и производительность",
+      "module": 4,
+      "reading": "Kurose §3.8; Tanenbaum §6.6–6.7",
+      "theory": "QUIC поверх UDP, управление потоками и перегрузкой, multiplexing, BDP и ограничения производительности.",
+      "practice": "Сравнить HTTP over TCP/TLS с HTTP/3 в доступной тестовой среде либо разобрать опубликованную трассу QUIC; рассчитать BDP.",
+      "check": "Объяснить, какие свойства принадлежат транспорту, какие — приложению, и как задержка влияет на передачу."
+    },
+    {
+      "number": 18,
+      "title": "DNS от корня до записи",
+      "module": 5,
+      "reading": "Kurose §2.4; Tanenbaum §7.1",
+      "theory": "DNS namespace, authoritative/recursive resolver, итеративное и рекурсивное разрешение, TTL, A/AAAA/CNAME/MX/NS.",
+      "practice": "dig +trace, dig @server, сравнение TTL; собственный тестовый кеширующий resolver (по желанию).",
+      "check": "Схематично показать путь разрешения имени и отличить DNS-кеш от HTTP-кеша."
+    },
+    {
+      "number": 19,
+      "title": "HTTP, HTTPS и версии протокола",
+      "module": 5,
+      "reading": "Kurose §2.2; Tanenbaum §7.3.4; Kurose §8.6 для HTTPS",
+      "theory": "HTTP methods/status, заголовки, cookies, кеш, persistent connections, основы HTTP/2 и HTTP/3.",
+      "practice": "Реализовать простой HTTP-сервер; исследовать заголовки curl -v и кадры/потоки в доступной среде.",
+      "check": "Отделить синтаксис HTTP от свойств транспорта и TLS; объяснить кеширование."
+    },
+    {
+      "number": 20,
+      "title": "Почта, CDN, P2P и сквозной запрос",
+      "module": 5,
+      "reading": "Kurose §2.3, §2.5–2.7; Tanenbaum §7.2, §7.4–7.5",
+      "theory": "SMTP/IMAP в общих чертах, CDN, adaptive streaming/DASH, клиент-сервер и P2P.",
+      "practice": "Разобрать «день из жизни запроса» от DHCP/DNS/ARP до TCP/HTTP на собственном трафике.",
+      "check": "Связать каждый этап трассы с соответствующим уровнем и объяснить порядок операций."
+    },
+    {
+      "number": 21,
+      "title": "Алгоритмы выбора маршрута",
+      "module": 6,
+      "reading": "Kurose §5.2; Tanenbaum §5.2.2, §5.2.4–5.2.6; Moy гл. 2",
+      "theory": "Shortest path, Dijkstra/SPF, Bellman–Ford, Distance Vector, Link State, count-to-infinity, convergence.",
+      "practice": "Реализовать Dijkstra и Bellman–Ford; для 2 графов проверить изменение маршрутов при отказе связи.",
+      "check": "Объяснить различие между знаниями о топологии в DV и LS и почему возникает count-to-infinity."
+    },
+    {
+      "number": 22,
+      "title": "OSPF: соседи и Hello",
+      "module": 6,
+      "reading": "Moy гл. 3–5; Kurose §5.3",
+      "theory": "OSPFv2, Router ID, Hello, neighbor/adjacency, сетевые типы, DR/BDR, состояния соседства.",
+      "practice": "Поднять 3–4 FRR-маршрутизатора и включить OSPF; проверить соседей, интерфейсы, hello/dead параметры.",
+      "check": "Спровоцировать несовпадение параметров соседства и диагностировать причину."
+    },
+    {
+      "number": 23,
+      "title": "OSPF: LSA, LSDB и SPF",
+      "module": 6,
+      "reading": "Moy гл. 4–5",
+      "theory": "LSA headers, Router-LSA/Network-LSA, flooding, LSDB, DBD/LSR/LSU/LSAck, расчёт SPF.",
+      "practice": "Снять OSPF-пакеты в pcap; сравнить LSDB двух роутеров и маршруты, рассчитанные SPF.",
+      "check": "Проследить изменения LSA и SPF после отключения интерфейса."
+    },
+    {
+      "number": 24,
+      "title": "OSPF: многообластная сеть",
+      "module": 6,
+      "reading": "Moy гл. 6–8; Tanenbaum §5.7.6",
+      "theory": "Area 0/backbone, ABR/ASBR, суммаризация, external routing, stub/NSSA, virtual links (концепция).",
+      "practice": "Развернуть Area 0 + Area 10 + Area 20; при наличии времени — NSSA и external route injection.",
+      "check": "Доказать область видимости LSA и корректность inter-area маршрутов."
+    },
+    {
+      "number": 25,
+      "title": "OSPF: сходимость, защита, troubleshooting",
+      "module": 6,
+      "reading": "Moy гл. 11–12, §11.7; Tanenbaum §8.2–8.3 (для угроз)",
+      "theory": "Параметры таймеров, отказ линка, диагностика соседства/LSDB, аутентификация и риск ошибки конфигурации.",
+      "practice": "Смоделировать 3 неисправности: MTU/Hello mismatch, потеря линка, несогласованная area; восстановить связность.",
+      "check": "Измерить сходимость и объяснить каждую причину отказа; зафиксировать ограничения стенда."
+    },
+    {
+      "number": 26,
+      "title": "AS, eBGP, iBGP и транзит",
+      "module": 7,
+      "reading": "Doyle гл. 1–2; Kurose §5.4",
+      "theory": "Autonomous systems, transit/peering, multihoming, CIDR, роли IGP/EGP, eBGP vs iBGP.",
+      "practice": "Развернуть 3 AS в FRR; настроить eBGP-соседства и анонсы своих префиксов.",
+      "check": "Показать AS_PATH и explain, почему один AS видит/не видит заданный prefix."
+    },
+    {
+      "number": 27,
+      "title": "BGP-сессии, NLRI и атрибуты",
+      "module": 7,
+      "reading": "Doyle гл. 2–3",
+      "theory": "BGP FSM, OPEN/UPDATE/KEEPALIVE/NOTIFICATION, NLRI, ORIGIN, AS_PATH, NEXT_HOP.",
+      "practice": "Снять BGP-трассу и исследовать RIB; создать неисправность peer/session и восстановить.",
+      "check": "Объяснить Established и причины отсутствия маршрутов при живой BGP-сессии."
+    },
+    {
+      "number": 28,
+      "title": "BGP Best Path и traffic engineering",
+      "module": 7,
+      "reading": "Doyle гл. 4",
+      "theory": "Policy-based routing, LOCAL_PREF, MED, vendor-specific Weight, AS_PATH prepending, выбор best path.",
+      "practice": "Подключить AS к двум провайдерам; управлять исходящим трафиком LOCAL_PREF и исследовать входящий AS_PATH prepending.",
+      "check": "Предсказать best path до и после изменения policy; отметить ограниченный контроль входящего трафика."
+    },
+    {
+      "number": 29,
+      "title": "BGP route filtering и communities",
+      "module": 7,
+      "reading": "Doyle гл. 4–5",
+      "theory": "Prefix lists, AS-PATH filters, route maps, BGP communities; route leak как инженерная угроза.",
+      "practice": "Настроить explicit import/export policy, фильтры анонсов и сообщества; проверить отсутствие непреднамеренного транзита.",
+      "check": "Доказать, что недопустимые префиксы не принимаются и не экспортируются."
+    },
+    {
+      "number": 30,
+      "title": "Масштабирование и отказоустойчивость BGP",
+      "module": 7,
+      "reading": "Doyle гл. 5–6",
+      "theory": "iBGP full mesh и route reflector, confederations, MP-BGP, BFD, Graceful Restart; ограничения и trade-offs.",
+      "practice": "Собрать iBGP с route reflector, отключить peering/линк, проверить поведение альтернативного маршрута.",
+      "check": "Объяснить, когда route reflector нужен и почему сходимость зависит от разных факторов."
+    },
+    {
+      "number": 31,
+      "title": "Модель угроз и сетевые атаки",
+      "module": 8,
+      "reading": "Tanenbaum §8.1–8.3; Kurose §8.1, §8.9",
+      "theory": "CIA, доверенные границы, reconnaissance, sniffing, spoofing, отказ в обслуживании, attack surface.",
+      "practice": "В собственном изолированном стенде составить threat model и продемонстрировать эффект ошибочной ACL/сегментации без воздействия на сторонние сети.",
+      "check": "Перечислить активы, угрозы, меры предотвращения и остаточные риски."
+    },
+    {
+      "number": 32,
+      "title": "Криптография для сетевого инженера",
+      "module": 8,
+      "reading": "Tanenbaum §8.4–8.7; Kurose §8.2–8.3",
+      "theory": "Симметричные/асимметричные ключи, хеширование, HMAC/MAC, подпись, случайность и управление ключами.",
+      "practice": "Небольшие корректные примеры AES-GCM/HMAC/signature через стандартную библиотеку; тест tampering.",
+      "check": "Объяснить, почему шифрование само по себе не гарантирует аутентичность; не создавать собственный шифр."
+    },
+    {
+      "number": 33,
+      "title": "TLS, PKI, сертификаты",
+      "module": 8,
+      "reading": "Tanenbaum §8.8–8.9, §8.12.3; Kurose §8.4, §8.6",
+      "theory": "X.509, сертификатная цепочка, CA, handshake, ephemeral key agreement, TLS 1.3 как актуальный ориентир.",
+      "practice": "openssl s_client/curl -v; разобрать сертификат и цепочку; создать локальный тестовый CA.",
+      "check": "Объяснить, как клиент проверяет имя хоста, срок действия, цепочку и подлинность сервера."
+    },
+    {
+      "number": 34,
+      "title": "Firewall, ACL, IDS/IPS",
+      "module": 8,
+      "reading": "Tanenbaum §8.2–8.3; Kurose §8.9",
+      "theory": "Stateless/stateful filtering, conntrack, default deny, сегментация, IDS vs IPS, журналы событий.",
+      "practice": "Настроить nftables/аналог в Linux VM: allowlist доступов между VLAN и DMZ; провести отрицательные тесты.",
+      "check": "Проверить как разрешённый, так и запрещённый трафик; документировать правило и риск."
+    },
+    {
+      "number": 35,
+      "title": "VPN, IPsec, DNSSEC и защита маршрутизации",
+      "module": 8,
+      "reading": "Tanenbaum §8.10–8.12; Kurose §8.5, §8.7–8.8; Moy §11.7",
+      "theory": "IPsec AH/ESP/IKE, VPN, защищённое DNS-именование (DNSSEC), защита OSPF/BGP; исторические vs актуальные механизмы.",
+      "practice": "Развернуть тестовый IPsec или WireGuard-туннель и проверить шифрование в pcap; проверить политики доступа через VPN.",
+      "check": "Объяснить границы защиты VPN (например, что туннель не делает приложение автоматически безопасным)."
+    },
+    {
+      "number": 36,
+      "title": "Wi-Fi и мобильные сети",
+      "module": 9,
+      "reading": "Kurose гл. 7; Tanenbaum §4.4–4.5, §2.6",
+      "theory": "802.11 и CSMA/CA; hidden terminal; Wi-Fi frame; handover, базовые принципы 4G/5G.",
+      "practice": "Сравнить latency/packet loss по Wi-Fi и проводной сети; по возможности анализировать доступные 802.11-кадры.",
+      "check": "Различить радиоэфирные проблемы и проблемы IP/маршрутизации."
+    },
+    {
+      "number": 37,
+      "title": "IP multicast",
+      "module": 9,
+      "reading": "Doyle гл. 7–9; Moy гл. 9–10 (исторические сведения)",
+      "theory": "Multicast groups, IGMP/MLD, PIM-DM/SM/SSM, RPF, source-based/shared trees.",
+      "practice": "Настроить multicast-трафик в изолированной FRR/Linux-топологии, проверить membership и forwarding.",
+      "check": "Объяснить RPF и почему multicast отличается от набора независимых unicast-соединений."
+    },
+    {
+      "number": 38,
+      "title": "QoS, MPLS, SDN и управление сетью",
+      "module": 9,
+      "reading": "Tanenbaum §5.3–5.4, §5.6, §5.7.5; Kurose §4.2, §4.4, §5.5, §5.7, §6.5–6.6",
+      "theory": "Очереди, shaping/policing, DiffServ, MPLS; SDN data/control plane; SNMP, NETCONF/YANG, наблюдаемость.",
+      "practice": "Смоделировать конкурентный трафик, измерить очередь/latency, настроить простой сбор сетевых метрик.",
+      "check": "Показать различие shaping и policing и объяснить роль control plane."
+    },
+    {
+      "number": 39,
+      "title": "Итоговый проект: проектирование и развёртывание",
+      "module": 10,
+      "reading": "Повторить Kurose гл. 4–6, 8; Moy гл. 4–6; Doyle гл. 2–5",
+      "theory": "Проектирование адресного пространства, отказоустойчивости, доверенных зон и политик маршрутизации.",
+      "practice": "Собрать company network: VLAN, OSPF, две внешние AS, BGP, NAT, firewall, VPN; описать структуру топологии.",
+      "check": "Проверить маршруты и доступность по тест-плану; показать воспроизводимость конфигурации."
+    },
+    {
+      "number": 40,
+      "title": "Итоговый проект: аварии, проверка и защита",
+      "module": 10,
+      "reading": "Повторить сложные места по всем четырём книгам",
+      "theory": "Методика диагностики: гипотеза → наблюдение → эксперимент → подтверждение; анализ компромиссов.",
+      "practice": "Выполнить failover, policy и security тесты; подготовить короткий инженерный разбор архитектуры.",
+      "check": "Защитить проект: объяснить каждый маршрут, разрешение трафика и ожидаемое поведение при сбоях."
+    }
+  ]
+}
