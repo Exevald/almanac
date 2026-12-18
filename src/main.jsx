@@ -27,6 +27,7 @@ import curriculum from './curriculum.json';
 import lectures from './lectures.json';
 import {longreads, longreadsForModule, longreadsForWeek, longreadsForLecture} from './longreads.js';
 import LongreadPage from './LongreadPage.jsx';
+import TicketsPage from './TicketsPage.jsx';
 import './style.css';
 
 const questions = [
@@ -185,6 +186,12 @@ const moduleNotes = [
 ];
 const storageKey = 'almanac-networks-progress-v1';
 
+function readSource(read) {
+    if (read.basis === 'books') return 'По учебникам';
+    const refs = [...new Set(read.lectures.map(ref => `Лекция ${String(ref.number).padStart(2, '0')}`))];
+    return [...refs, ...(read.basis === 'mixed' ? ['учебники'] : [])].join(' · ');
+}
+
 function readProgress() {
     try {
         return JSON.parse(localStorage.getItem(storageKey)) || {done: [], lectureDone: [], scores: [], readDone: []}
@@ -198,6 +205,8 @@ function App() {
     const [moduleId, setModuleId] = useState(1);
     const [weekId, setWeekId] = useState(1);
     const [longreadId, setLongreadId] = useState(null);
+    const [ticketId, setTicketId] = useState(null);
+    const [longreadReturn, setLongreadReturn] = useState('module');
     const [progress, setProgress] = useState(readProgress);
     const [query, setQuery] = useState('');
     const [mobileMenu, setMobileMenu] = useState(false);
@@ -224,9 +233,18 @@ function App() {
         const item = longreads.find(read => read.id === id);
         if (!item) return;
         setLongreadId(id);
+        setLongreadReturn(['tickets', 'ticket'].includes(page) ? page : page === 'longread' ? longreadReturn : 'module');
         setModuleId(item.module);
         go('longread');
     };
+    const goTicket = (number) => {
+        setTicketId(number);
+        go('ticket');
+    };
+    const toggleTicket = (number) => setProgress(p => ({
+        ...p,
+        ticketDone: (p.ticketDone || []).includes(number) ? (p.ticketDone || []).filter(n => n !== number) : [...(p.ticketDone || []), number],
+    }));
     const toggleLongread = (id) => setProgress(p => ({
         ...p,
         readDone: (p.readDone || []).includes(id) ? p.readDone.filter(x => x !== id) : [...(p.readDone || []), id],
@@ -239,7 +257,7 @@ function App() {
         ...p,
         lectureDone: p.lectureDone.includes(n) ? p.lectureDone.filter(x => x !== n) : [...p.lectureDone, n]
     }));
-    const nav = [['dashboard', LayoutDashboard, 'Обзор'], ['path', Map, 'Программа'], ['longreads', BookOpen, 'Лонгриды'], ['lectures', PlayCircle, 'Лекции iSpring'], ['exam', GraduationCap, 'Экзамен'], ['sources', BookOpen, 'Материалы']];
+    const nav = [['dashboard', LayoutDashboard, 'Обзор'], ['tickets', ListChecks, 'Билеты'], ['path', Map, 'Программа'], ['longreads', BookOpen, 'Лонгриды'], ['lectures', PlayCircle, 'Лекции iSpring'], ['exam', GraduationCap, 'Тест'], ['sources', BookOpen, 'Материалы']];
     const examQuestions = questions;
 
     function choose(i) {
@@ -267,9 +285,9 @@ function App() {
             </div>
             <div className="sidebar-label">Обучение</div>
             <nav>{nav.map(([key, Icon, label]) => <button key={key}
-                                                          className={'nav-link ' + (page === key || (key === 'path' && ['week', 'module'].includes(page)) || (key === 'longreads' && page === 'longread') ? 'active' : '')}
+                                                          className={'nav-link ' + (page === key || (key === 'tickets' && page === 'ticket') || (key === 'path' && ['week', 'module'].includes(page)) || (key === 'longreads' && page === 'longread') ? 'active' : '')}
                                                           onClick={() => go(key)}><Icon
-                size={19}/><span>{label}</span>{key === 'lectures' && <b className="nav-count">11</b>}{key === 'longreads' && <b className="nav-count">{longreads.length}</b>}</button>)}</nav>
+                size={19}/><span>{label}</span>{key === 'lectures' && <b className="nav-count">11</b>}{key === 'tickets' && <b className="nav-count">14</b>}{key === 'longreads' && <b className="nav-count">{longreads.length}</b>}</button>)}</nav>
             <div className="sidebar-bottom">
                 <div className="sidebar-progress">
                     <div className="sp-head"><span>Ваш прогресс</span><strong>{pct}%</strong></div>
@@ -285,7 +303,7 @@ function App() {
                 <button className="mobile-menu icon-btn" onClick={() => setMobileMenu(true)} aria-label="Открыть меню">
                     <Menu size={22}/></button>
                 <div className="breadcrumb">Курс <ChevronRight
-                    size={14}/><strong>{page === 'dashboard' ? 'Обзор' : page === 'path' ? 'Программа' : page === 'week' ? `Неделя ${String(weekId).padStart(2, '0')}` : page === 'module' ? module.title : page === 'longreads' ? 'Лонгриды' : page === 'longread' ? 'Лонгрид' : page === 'lectures' ? 'Лекции' : page === 'exam' ? 'Экзамен' : 'Материалы'}</strong>
+                    size={14}/><strong>{page === 'dashboard' ? 'Обзор' : page === 'tickets' ? 'Билеты' : page === 'ticket' ? `Билет ${ticketId}` : page === 'path' ? 'Программа' : page === 'week' ? `Неделя ${String(weekId).padStart(2, '0')}` : page === 'module' ? module.title : page === 'longreads' ? 'Лонгриды' : page === 'longread' ? 'Лонгрид' : page === 'lectures' ? 'Лекции' : page === 'exam' ? 'Тест' : 'Материалы'}</strong>
                 </div>
                 <div className="top-right"><span className="course-badge"><span/> Самостоятельная подготовка</span>
                     <div className="avatar">К</div>
@@ -295,14 +313,11 @@ function App() {
                 {page === 'dashboard' && <>
                     <section className="hero">
                         <div className="hero-copy">
-                            <div className="hero-kicker"><span className="live-dot"/> Инженерный курс · 40 недель</div>
-                            <h1>Сети, которые<br/>ты действительно понимаешь.</h1><p>Лекции iSpring, инженерная практика
-                            и проверка знаний в одном маршруте к экзамену.</p>
+                            <div className="hero-kicker"><span className="live-dot"/> 14 билетов · 28 вопросов · 40 недель</div>
+                            <h1>Подготовка к экзамену<br/>по компьютерным сетям.</h1><p>Подробные ответы на каждый вопрос билетов, лекции iSpring и инженерная практика.</p>
                             <div className="hero-actions">
-                                <button className="primary-btn" onClick={() => goWeek(nextWeek)}>Продолжить
-                                    обучение <ChevronRight size={18}/></button>
-                                <button className="text-btn light" onClick={() => go('path')}>Смотреть
-                                    программу <ArrowUpRight size={17}/></button>
+                                <button className="primary-btn" onClick={() => go('tickets')}>Открыть билеты <ChevronRight size={18}/></button>
+                                <button className="text-btn light" onClick={() => go('path')}>Смотреть программу <ArrowUpRight size={17}/></button>
                             </div>
                         </div>
                         <div className="hero-art" aria-hidden="true">
@@ -330,7 +345,7 @@ function App() {
                         </div>
                         <div className="stat">
                             <div className="stat-icon blue"><Target size={21}/></div>
-                            <div><strong>{best === null ? '—' : best + '%'}</strong><small>Лучший результат</small>
+                            <div><strong>{(progress.ticketDone || []).length}<span> / 14</span></strong><small>Билетов отработано</small>
                             </div>
                         </div>
                     </section>
@@ -361,12 +376,13 @@ function App() {
                             <div className="method-icon orange"><FlaskConical size={22}/></div>
                             <h3>Разбирай на практике</h3><p>40 недель задач, трассировок и лабораторных результатов.</p>
                             <span>Перейти к плану <ChevronRight size={15}/></span></button>
-                        <button onClick={() => go('exam')}>
+                        <button onClick={() => go('tickets')}>
                             <div className="method-icon cyan"><ListChecks size={22}/></div>
-                            <h3>Проверь себя</h3><p>Тренировочный экзамен с объяснением каждого ответа.</p><span>Начать проверку <ChevronRight
+                            <h3>Отработай билеты</h3><p>28 подробных ответов и планы для устной проверки.</p><span>Открыть билеты <ChevronRight
                             size={15}/></span></button>
                     </div>
                 </>}
+                {['tickets', 'ticket'].includes(page) && <TicketsPage number={page === 'ticket' ? ticketId : null} done={progress.ticketDone || []} readDone={progress.readDone || []} onOpen={goTicket} onBack={() => go('tickets')} onGuide={goLongread} onDone={toggleTicket}/>}
                 {page === 'path' && <>
                     <div className="page-head">
                         <div>
@@ -396,14 +412,14 @@ function App() {
                     </div>)}</div>}</>}
                 {page === 'longreads' && <>
                     <div className="page-head">
-                        <div><div className="eyebrow">Теория курса</div><h1>Лонгриды</h1><p>{longreads.length} материалов по 10 этапам. Основа — расшифрованные лекции iSpring; OSPF и BGP дополнены по книгам.</p></div>
+                        <div><div className="eyebrow">Теория курса</div><h1>Лонгриды</h1><p>28 подробных ответов по билетам и 39 дополнительных разборов. Лекционные темы основаны на записях iSpring; остальные дополнены по учебникам.</p></div>
                         <div className="lecture-summary"><BookOpen size={25}/><strong>{(progress.readDone || []).length} / {longreads.length}</strong><span>прочитано</span></div>
                     </div>
                     {curriculum.modules.map(m => <section className="longreads-catalog-group" key={m.id}>
                         <div className="section-heading"><div><span className="eyebrow">Этап {String(m.id).padStart(2, '0')}</span><h2>{m.title}</h2></div></div>
                         <div className="longread-list">{longreadsForModule(m.id).map(read => <button key={read.id} onClick={() => goLongread(read.id)}>
                             <span className="longread-list-icon"><BookOpen size={20}/></span>
-                            <span className="longread-list-copy"><strong>{read.title}</strong><small>{read.summary}</small><em>{read.basis === 'books' ? 'Дополнение по книгам' : read.lectures.map(ref => `Лекция ${String(ref.number).padStart(2, '0')}`).join(' · ')} · {read.minutes} мин чтения</em></span>
+                            <span className="longread-list-copy"><strong>{read.title}</strong><small>{read.summary}</small><em>{read.ticketGuide ? 'Ответ по билету · ' : ''}{readSource(read)} · {read.minutes} мин чтения</em></span>
                             {(progress.readDone || []).includes(read.id) && <span className="longread-read-badge"><Check size={14}/> Прочитано</span>}
                             <ChevronRight size={18}/>
                         </button>)}</div>
@@ -429,7 +445,7 @@ function App() {
                         <div className="section-heading"><div><h2>Лонгриды</h2><p>Несколько материалов для глубокого разбора темы с указанием источника</p></div></div>
                         <div className="longread-list">{longreadsForModule(module.id).map(read => <button key={read.id} onClick={() => goLongread(read.id)}>
                             <span className="longread-list-icon"><BookOpen size={20}/></span>
-                            <span className="longread-list-copy"><strong>{read.title}</strong><small>{read.summary}</small><em>{read.basis === 'books' ? 'Дополнение по книгам' : read.lectures.map(ref => `Лекция ${String(ref.number).padStart(2, '0')}`).join(' · ')} · {read.minutes} мин чтения</em></span>
+                            <span className="longread-list-copy"><strong>{read.title}</strong><small>{read.summary}</small><em>{read.ticketGuide ? 'Ответ по билету · ' : ''}{readSource(read)} · {read.minutes} мин чтения</em></span>
                             {(progress.readDone || []).includes(read.id) && <span className="longread-read-badge"><Check size={14}/> Прочитано</span>}
                             <ChevronRight size={18}/>
                         </button>)}</div>
@@ -504,7 +520,7 @@ function App() {
                         </aside>
                     </div>
                 </>}
-                {page === 'longread' && longreadId && <LongreadPage item={longreads.find(read => read.id === longreadId)} done={(progress.readDone || []).includes(longreadId)} onBack={() => go('module')} onDone={() => toggleLongread(longreadId)} onOpen={goLongread}/>}
+                {page === 'longread' && longreadId && <LongreadPage item={longreads.find(read => read.id === longreadId)} done={(progress.readDone || []).includes(longreadId)} backLabel={longreadReturn === 'ticket' ? 'К билету' : longreadReturn === 'tickets' ? 'К билетам' : 'К этапу курса'} onBack={() => go(longreadReturn)} onDone={() => toggleLongread(longreadId)} onOpen={goLongread}/>}
                 {page === 'lectures' && <>
                     <div className="page-head">
                         <div>
@@ -642,9 +658,7 @@ function App() {
                             <p>Приложенные PDF с заданиями для захвата пакетов, программирования сетевых клиентов и
                                 маршрутизации.</p></div>
                     </div>
-                    <div className="source-disclaimer"><Bookmark size={18}/><p>Опорные конспекты и вопросы в приложении
-                        составлены как тренировочные материалы по программе и литературе. Они не являются расшифровкой
-                        видеолекций.</p></div>
+                    <div className="source-disclaimer"><Bookmark size={18}/><p>Подробные ответы на билеты и лонгриды — переработанные учебные тексты по лекциям и указанным книгам, а не дословные стенограммы. Формулировки билетов взяты из приложенного экзаменационного списка.</p></div>
                 </>}
             </main>
         </div>

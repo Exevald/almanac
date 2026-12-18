@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import {ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Clock3, PlayCircle} from 'lucide-react';
 import lectures from './lectures.json';
 import {longreads} from './longreads.js';
+import tickets from './examTickets.json';
 
 function slug(text) {
     return String(text).toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-');
@@ -18,16 +19,17 @@ function timecode(seconds) {
     return `${String(Math.floor(n / 3600)).padStart(2, '0')}:${String(Math.floor(n % 3600 / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 }
 
-export default function LongreadPage({item, done, onBack, onDone, onOpen}) {
+export default function LongreadPage({item, done, backLabel = 'К этапу курса', onBack, onDone, onOpen}) {
     const headings = [...item.body.matchAll(/^##\s+(.+)$/gm)].map(match => match[1]);
     const moduleItems = longreads.filter(read => read.module === item.module);
     const index = moduleItems.findIndex(read => read.id === item.id);
-    const next = moduleItems[index + 1];
+    const ticket = item.ticketGuide ? tickets.find(entry => entry.number === item.ticketNumber) : null;
+    const next = item.ticketGuide ? longreads.find(read => read.id === ticket?.questions[item.questionNumber]?.guide) : moduleItems[index + 1];
     return <div className="longread-layout">
         <article className="longread-article">
-            <button className="back-link" onClick={onBack}><ChevronLeft size={17}/> К этапу курса</button>
+            <button className="back-link" onClick={onBack}><ChevronLeft size={17}/> {backLabel}</button>
             <header className="longread-header">
-                <div className="longread-kicker"><BookOpen size={16}/> {item.basis === 'books' ? 'Дополнение по книгам' : 'Лонгрид по лекциям'} · {item.minutes} мин чтения
+                <div className="longread-kicker"><BookOpen size={16}/> {item.ticketGuide ? 'Подробный ответ по билету' : item.basis === 'books' ? 'Дополнение по книгам' : 'Лонгрид по лекциям'} · {item.minutes} мин чтения
                 </div>
                 <h1>{item.title}</h1>
                 <p>{item.summary}</p>
@@ -51,13 +53,13 @@ export default function LongreadPage({item, done, onBack, onDone, onOpen}) {
                     size={17}/>{done ? 'Прочитано' : 'Отметить прочитанным'}</button>
             </div>
             {next && <button className="next-longread" onClick={() => onOpen(next.id)}>
-                <span>Следующий лонгрид <strong>{next.title}</strong></span><ChevronRight size={19}/></button>}
+                <span>{item.ticketGuide ? 'Следующий вопрос билета' : 'Следующий лонгрид'} <strong>{next.title}</strong></span><ChevronRight size={19}/></button>}
         </article>
         <aside className="longread-aside">
             <div className="longread-aside-card"><h3>В этом материале</h3>
                 <nav>{headings.map((title, i) => <a key={`${title}-${i}`} href={`#${slug(title)}`}>{title}</a>)}</nav>
             </div>
-            <div className="longread-aside-card"><h3>{item.basis === 'books' ? 'Основа материала' : 'Исходные лекции'}</h3>{item.lectures.map(ref => {
+            <div className="longread-aside-card"><h3>{item.basis === 'books' ? 'Основа материала' : item.basis === 'mixed' ? 'Лекции и книги' : 'Исходные лекции'}</h3>{item.lectures.map(ref => {
                 const lecture = lectures.find(l => l.number === ref.number);
                 return <a className="longread-lecture-ref" href={lecture?.url} target="_blank" rel="noopener noreferrer"
                           key={`${ref.number}-${ref.start}`}><PlayCircle

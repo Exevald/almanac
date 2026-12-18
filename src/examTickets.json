@@ -1,0 +1,340 @@
+[
+  {
+    "number": 1,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Прикладной уровень · часть 2",
+        "text": "Принципы работы DNS. Рекурсивные и итеративные запросы. Типы DNS-записей (A, AAAA, MX, CNAME).",
+        "guide": "exam-dns",
+        "support": [
+          "dns-hierarchy-resolution",
+          "dns-records-transport"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Канальный уровень · часть 6",
+        "text": "Принцип работы коммутатора. Обучение таблицы MAC-адресов. Концепция и преимущества VLAN.",
+        "guide": "exam-switch-vlan",
+        "support": [
+          "vlan-isolation",
+          "spanning-tree-loops"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Транспортный уровень · часть 3",
+        "text": "Протокол TCP. Установка соединения (three-way handshake). Номера последовательности и подтверждения.",
+        "guide": "exam-tcp-handshake",
+        "support": [
+          "tcp-sequence-ack",
+          "reliable-data-transfer"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Сетевая безопасность · часть 8",
+        "text": "Принципы криптографии с открытым ключом. Как обеспечивается конфиденциальность и аутентификация? Приведите пример использования.",
+        "guide": "exam-public-key",
+        "support": [
+          "authentication-signatures",
+          "security-threat-model"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Прикладной уровень · часть 2",
+        "text": "Протокол HTTP. Методы запросов (GET, POST). Отсутствие состояния (stateless) и способы его обхода (cookies, сессии).",
+        "guide": "exam-http",
+        "support": [
+          "http-request-response",
+          "http-cookies-cache"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Сетевой уровень: Control Plane · часть 5",
+        "text": "Протоколы маршрутизации. Сравнение алгоритмов Link-State (на примере OSPF) и Distance-Vector (на примере RIP).",
+        "guide": "exam-routing-algorithms",
+        "support": [
+          "routing-algorithms",
+          "ospf-lsdb-spf"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Транспортный уровень · часть 3",
+        "text": "Механизмы надёжной передачи данных в TCP: тайм-ауты, повторные передачи, скользящее окно.",
+        "guide": "exam-tcp-reliability",
+        "support": [
+          "reliable-data-transfer",
+          "sliding-window-arq",
+          "tcp-sequence-ack"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Беспроводные сети · часть 7",
+        "text": "Архитектура и принципы работы сети Wi-Fi (802.11). Роль точек доступа (AP). Понятие BSS, ESS.",
+        "guide": "exam-wifi-architecture",
+        "support": [
+          "wifi-association",
+          "wifi-medium-access"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Сетевой уровень: Data Plane · часть 4",
+        "text": "Протокол IPv4. Формат дейтаграммы. Проблема истощения адресов и механизмы её смягчения.",
+        "guide": "exam-ipv4",
+        "support": [
+          "dhcp-arp-first-hop",
+          "icmp-diagnostics"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Прикладной уровень · часть 2",
+        "text": "Электронная почта в Интернете. Роль и взаимодействие протоколов SMTP, IMAP/POP3.",
+        "guide": "exam-email",
+        "support": [
+          "smtp-message-path"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Канальный уровень · часть 6",
+        "text": "Протокол ARP. Его назначение, принцип работы и сообщения. Проблема безопасности ARP (ARP-spoofing).",
+        "guide": "exam-arp",
+        "support": [
+          "dhcp-arp-first-hop"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Транспортный уровень · часть 3",
+        "text": "Управление перегрузкой в TCP. Фазы медленного старта (slow start) и предотвращения перегрузки (congestion avoidance). Понятие AIMD.",
+        "guide": "exam-tcp-congestion",
+        "support": [
+          "tcp-flow-congestion"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Сетевой уровень: Control Plane · часть 5",
+        "text": "Протокол BGP. Его роль в Интернете. Понятие автономной системы (AS) и пути (AS_PATH).",
+        "guide": "exam-bgp",
+        "support": [
+          "bgp-as-path",
+          "bgp-policy"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Сетевая безопасность · часть 8",
+        "text": "Протокол TLS. На каких уровнях модели OSI работает? Основные этапы установления безопасного соединения (handshake).",
+        "guide": "exam-tls",
+        "support": [
+          "tls-protected-session",
+          "authentication-signatures"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Беспроводные сети · часть 7",
+        "text": "Принципы мобильности в IP-сетях. Проблема «триангуляции» и её решение (Mobile IP, агенты).",
+        "guide": "exam-mobile-ip",
+        "support": [
+          "mobile-network-roaming",
+          "mobile-handover"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Сетевой уровень: Data Plane · часть 4",
+        "text": "Протокол IPv6. Основные отличия от IPv4. Формат заголовка. Механизмы перехода с IPv4 на IPv6.",
+        "guide": "exam-ipv6",
+        "support": [
+          "dhcp-arp-first-hop"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Прикладной уровень · часть 2",
+        "text": "Архитектура CDN (Content Delivery Network). Причины использования, принцип работы на примере доставки видео.",
+        "guide": "exam-cdn",
+        "support": [
+          "video-streaming-buffer"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Канальный уровень · часть 6",
+        "text": "Методы обнаружения и исправления ошибок на канальном уровне (контрольная сумма, CRC).",
+        "guide": "exam-errors-crc",
+        "support": [
+          "reliable-data-transfer"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Транспортный уровень · часть 3",
+        "text": "Протокол UDP. Заголовок, ключевые свойства (ненадёжный, без установления соединения). Примеры приложений, его использующих.",
+        "guide": "exam-udp",
+        "support": [
+          "transport-multiplexing-udp"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Сетевая безопасность · часть 8",
+        "text": "Системы обнаружения вторжений (IDS) и межсетевые экраны (Firewalls). Принципы работы, различие между сетевыми и хост-системами.",
+        "guide": "exam-ids-firewall",
+        "support": [
+          "firewall-ids-ips"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Сетевой уровень: Control Plane · часть 5",
+        "text": "Концепция SDN (Software-Defined Networking). Разделение плоскостей данных и управления. Роль контроллера.",
+        "guide": "exam-sdn",
+        "support": [
+          "netconf-yang",
+          "datacenter-fabric"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Беспроводные сети · часть 7",
+        "text": "Эволюция сотовых сетей: ключевые отличия архитектур 4G (LTE) и 5G (сервис-ориентированная архитектура).",
+        "guide": "exam-4g-5g",
+        "support": [
+          "mobile-core",
+          "mobile-network-roaming"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Сетевой уровень: Data Plane · часть 4",
+        "text": "Внутренняя структура маршрутизатора: функции входных и выходных портов, коммутационной структуры, диспетчеризации пакетов.",
+        "guide": "exam-router-internals",
+        "support": [
+          "dhcp-arp-first-hop"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Прикладной уровень · часть 2",
+        "text": "Принципы P2P-архитектуры. Сравнение с клиент-серверной. Примеры (BitTorrent, Skype).",
+        "guide": "exam-p2p",
+        "support": [
+          "network-app-architecture"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Сетевая безопасность · часть 8",
+        "text": "Защита на сетевом уровне: протокол IPsec. Режимы Transport и Tunnel. Протоколы AH и ESP.",
+        "guide": "exam-ipsec",
+        "support": [
+          "ipsec-vpn"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Канальный уровень · часть 6",
+        "text": "Протоколы множественного доступа (ALOHA, CSMA/CD). Зачем они нужны в Ethernet?",
+        "guide": "exam-multiple-access",
+        "support": [
+          "wifi-medium-access",
+          "vlan-isolation"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "Беспроводные сети · часть 7",
+        "text": "Безопасность в Wi-Fi. Эволюция протоколов защиты (WEP, WPA, WPA2/WPA3). Основные уязвимости WEP.",
+        "guide": "exam-wifi-security",
+        "support": [
+          "wifi-mobile-auth"
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Транспортный уровень · часть 3",
+        "text": "Мультиплексирование и демультиплексирование на транспортном уровне. Роль номеров портов в TCP и UDP.",
+        "guide": "exam-ports",
+        "support": [
+          "transport-multiplexing-udp"
+        ]
+      }
+    ]
+  }
+]

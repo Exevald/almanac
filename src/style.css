@@ -1909,3 +1909,50 @@ a {
 .longread-practice svg{flex:none}.longread-practice p{font-size:10px;line-height:1.6;margin:0}
 @media(max-width:950px){.longread-layout{grid-template-columns:1fr}.longread-aside{position:static;grid-template-columns:repeat(2,1fr)}.longread-practice{display:none}}
 @media(max-width:600px){.longread-header{padding:25px}.longread-header h1{font-size:25px}.longread-prose{padding:22px}.longread-aside{grid-template-columns:1fr}.longread-end{align-items:flex-start;flex-direction:column}.longread-list button{padding:15px;gap:10px}.longread-list-icon{width:36px;height:36px}.longread-read-badge{display:none}.lecture-longread-links{margin-left:0;width:100%}}
+
+/* Экзаменационные билеты */
+.ticket-intro {display:flex;align-items:center;gap:18px;padding:20px 24px;margin:0 0 25px;background:#f0ecff;border:1px solid #e6ddff;border-radius:16px;color:#6645d0}
+.ticket-intro>svg {flex:none}
+.ticket-intro div {flex:1}
+.ticket-intro strong {font-size:15px}
+.ticket-intro p {margin:5px 0 0;color:#6b6782;font-size:13px;line-height:1.55}
+.ticket-intro button {display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #d5c9fa;background:#fff;color:#684ad1;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:800}
+.tickets-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.ticket-card {display:block;width:100%;padding:22px;text-align:left;background:#fff;border:1px solid #e9ebf2;border-radius:16px;color:#202239;transition:border-color .2s,transform .2s,box-shadow .2s}
+.ticket-card:hover {border-color:#b9a7f5;transform:translateY(-2px);box-shadow:0 10px 26px #2520500d}
+.ticket-card-top,.ticket-card-link,.ticket-question-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ticket-card-top {color:#7558dd;font-size:12px;font-weight:800;letter-spacing:.02em;margin-bottom:16px}
+.ticket-status {display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:6px;color:#888ca0;background:#f5f6fa;font-size:10px;letter-spacing:0}
+.ticket-status.done {color:#16846a;background:#e8f7f1}
+.ticket-card-question {border-top:1px solid #edf0f5;padding:13px 0}
+.ticket-card-question small {display:block;color:#a0a4b4;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.ticket-card-question strong {display:block;font-size:13px;line-height:1.5;font-weight:700}
+.ticket-card-link {border-top:1px solid #edf0f5;padding-top:15px;margin-top:3px;color:#7558dd;font-size:12px;font-weight:800}
+.ticket-head {align-items:center}
+.ticket-questions {display:grid;gap:22px;margin-top:25px}
+.ticket-question {background:#fff;border:1px solid #e9ebf2;border-radius:17px;padding:30px}
+.ticket-question-head {color:#8464e4;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.ticket-question-head span:last-child {color:#9ba0b0;text-align:right}
+.ticket-question h2 {margin:14px 0 8px;font-size:21px;line-height:1.38;letter-spacing:-.4px}
+.ticket-question>p {font-size:14px;color:#7a8093;line-height:1.6;margin:0 0 20px}
+.ticket-question .primary-btn {font-size:12px}
+.ticket-oral {display:flex;justify-content:space-between;gap:18px;align-items:center;border-top:1px solid #eef0f6;margin-top:25px;padding-top:21px}
+.ticket-oral strong {font-size:14px}
+.ticket-oral p {color:#8b90a0;font-size:12px;line-height:1.5;margin:5px 0 0}
+.ticket-oral button {white-space:nowrap;border:1px solid #e3dcfa;border-radius:8px;background:#f7f4ff;color:#7252d3;padding:10px 12px;font-size:11px;font-weight:800}
+.ticket-plan {background:#faf9ff;border:1px solid #eee8ff;border-radius:10px;padding:17px 22px 17px 40px;color:#57516f;font-size:13px;line-height:1.65}
+.ticket-plan li+li {margin-top:5px}
+.ticket-support {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.ticket-support>span {width:100%;color:#9ba0b0;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.ticket-support button {display:flex;align-items:center;gap:5px;background:#f7f8fb;border:1px solid #edf0f5;border-radius:7px;padding:8px 10px;color:#62687d;font-size:11px;font-weight:700;text-align:left}
+.ticket-support button:hover {color:#6e4ad1;border-color:#d9cef8}
+.ticket-read {display:flex;align-items:center;gap:6px;color:#16846a;font-size:11px;font-weight:800;margin-top:16px}
+@media (max-width:760px) {.tickets-grid{grid-template-columns:1fr}.ticket-intro{align-items:flex-start;flex-wrap:wrap}.ticket-intro button{margin-left:40px}.ticket-question{padding:21px}.ticket-question-head{align-items:flex-start}.ticket-oral{align-items:flex-start;flex-direction:column}.ticket-oral button{align-self:flex-start}}
+@media (max-width:600px) {
+    .section-heading > .text-btn {display:none}
+    .continue-copy {overflow-wrap:anywhere}
+    .circle-arrow {flex:none}
+    .ticket-head {flex-direction:column;align-items:flex-start;gap:14px}
+    .ticket-card-question strong,.ticket-question h2 {overflow-wrap:anywhere}
+    .ticket-intro button {margin-left:0}
+}

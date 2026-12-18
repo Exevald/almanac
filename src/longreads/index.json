@@ -1,21 +1,22 @@
 [
   {
-    "id": "network-edge-access",
+    "id": "exam-errors-crc",
     "module": 1,
     "weeks": [
-      1,
-      3
+      4
     ],
-    "title": "Граница сети и последний участок до дома",
-    "summary": "Конечные хосты, сеть доступа и разделение общей среды на примере кабеля, DSL и оптики.",
-    "minutes": 4,
-    "lectures": [
-      {
-        "number": 1,
-        "start": 3600,
-        "end": 4800
-      }
-    ]
+    "title": "Ошибки кадра: checksum, CRC и исправление",
+    "summary": "От обнаружения битовых ошибок до повторной передачи и FEC.",
+    "minutes": 6,
+    "lectures": [],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 6",
+      "Tanenbaum et al., гл. 3"
+    ],
+    "basis": "books",
+    "ticketNumber": 9,
+    "questionNumber": 2
   },
   {
     "id": "network-app-architecture",
@@ -35,6 +36,24 @@
     ]
   },
   {
+    "id": "network-edge-access",
+    "module": 1,
+    "weeks": [
+      1,
+      3
+    ],
+    "title": "Граница сети и последний участок до дома",
+    "summary": "Конечные хосты, сеть доступа и разделение общей среды на примере кабеля, DSL и оптики.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 1,
+        "start": 3600,
+        "end": 4800
+      }
+    ]
+  },
+  {
     "id": "wireless-signal",
     "module": 1,
     "weeks": [
@@ -48,6 +67,68 @@
         "number": 8,
         "start": 900,
         "end": 1500
+      }
+    ]
+  },
+  {
+    "id": "exam-switch-vlan",
+    "module": 2,
+    "weeks": [
+      5,
+      6,
+      7
+    ],
+    "title": "Коммутатор, таблица MAC и VLAN",
+    "summary": "Обучение, фильтрация, flooding, теги и границы широковещания.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 0,
+        "end": 430
+      }
+    ],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 6"
+    ],
+    "basis": "mixed",
+    "ticketNumber": 1,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-multiple-access",
+    "module": 2,
+    "weeks": [
+      5
+    ],
+    "title": "ALOHA, CSMA/CD и общий Ethernet",
+    "summary": "Случайный доступ, прослушивание эфира, обнаружение коллизий.",
+    "minutes": 6,
+    "lectures": [],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 6",
+      "Tanenbaum et al., гл. 4"
+    ],
+    "basis": "books",
+    "ticketNumber": 13,
+    "questionNumber": 2
+  },
+  {
+    "id": "spanning-tree-loops",
+    "module": 2,
+    "weeks": [
+      7
+    ],
+    "title": "Петля в Ethernet и цена резервного линка",
+    "summary": "Почему кадр может бесконечно ходить по кольцу и как протоколы дерева устраняют петли.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 830,
+        "end": 1050
       }
     ]
   },
@@ -86,21 +167,86 @@
     ]
   },
   {
-    "id": "spanning-tree-loops",
-    "module": 2,
+    "id": "exam-ipv4",
+    "module": 3,
     "weeks": [
-      7
+      9,
+      11
     ],
-    "title": "Петля в Ethernet и цена резервного линка",
-    "summary": "Почему кадр может бесконечно ходить по кольцу и как протоколы дерева устраняют петли.",
-    "minutes": 4,
+    "title": "IPv4: дейтаграмма и адреса",
+    "summary": "Поля заголовка, фрагментация, CIDR, NAT и истощение адресов.",
+    "minutes": 6,
+    "lectures": [],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 4",
+      "Tanenbaum et al., гл. 5"
+    ],
+    "basis": "books",
+    "ticketNumber": 5,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-arp",
+    "module": 3,
+    "weeks": [
+      10
+    ],
+    "title": "ARP и ARP spoofing",
+    "summary": "Разрешение соседского IPv4-адреса в MAC и подмена ответов.",
+    "minutes": 6,
     "lectures": [
       {
         "number": 7,
-        "start": 830,
-        "end": 1050
+        "start": 3900,
+        "end": 4200
       }
-    ]
+    ],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 6"
+    ],
+    "basis": "mixed",
+    "ticketNumber": 6,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-ipv6",
+    "module": 3,
+    "weeks": [
+      11
+    ],
+    "title": "IPv6: заголовок и переход",
+    "summary": "128-битные адреса, упрощённый заголовок, ND, dual stack и туннели.",
+    "minutes": 6,
+    "lectures": [],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 4",
+      "Tanenbaum et al., гл. 5"
+    ],
+    "basis": "books",
+    "ticketNumber": 8,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-router-internals",
+    "module": 3,
+    "weeks": [
+      9,
+      12
+    ],
+    "title": "Что внутри маршрутизатора",
+    "summary": "Входные порты, fabric, очереди, выходные порты и планирование.",
+    "minutes": 6,
+    "lectures": [],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 4"
+    ],
+    "basis": "books",
+    "ticketNumber": 12,
+    "questionNumber": 1
   },
   {
     "id": "dhcp-arp-first-hop",
@@ -136,6 +282,118 @@
         "end": 180
       }
     ]
+  },
+  {
+    "id": "exam-tcp-handshake",
+    "module": 4,
+    "weeks": [
+      16
+    ],
+    "title": "TCP: соединение, SEQ и ACK",
+    "summary": "Трёхэтапное рукопожатие, состояния и байтовая нумерация.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 5,
+        "start": 0,
+        "end": 600
+      },
+      {
+        "number": 5,
+        "start": 2100,
+        "end": 2400
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 2,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-tcp-reliability",
+    "module": 4,
+    "weeks": [
+      15,
+      16
+    ],
+    "title": "Надёжность TCP: окно и повторы",
+    "summary": "Таймеры, накопительные подтверждения и данные в полёте.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 4,
+        "start": 2100,
+        "end": 4700
+      },
+      {
+        "number": 5,
+        "start": 0,
+        "end": 1800
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 4,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-tcp-congestion",
+    "module": 4,
+    "weeks": [
+      17
+    ],
+    "title": "TCP: slow start, avoidance и AIMD",
+    "summary": "Как cwnd растёт и сокращается в ответ на перегрузку.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 5,
+        "start": 2400,
+        "end": 4500
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 6,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-udp",
+    "module": 4,
+    "weeks": [
+      13,
+      14
+    ],
+    "title": "UDP: заголовок и свойства",
+    "summary": "Дейтаграммы, порты, длина, контрольная сумма и область применения.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 4,
+        "start": 1200,
+        "end": 2100
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 10,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-ports",
+    "module": 4,
+    "weeks": [
+      13
+    ],
+    "title": "Порты и демультиплексирование",
+    "summary": "Как транспорт разделяет процессы и соединения TCP/UDP.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 4,
+        "start": 840,
+        "end": 1500
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 14,
+    "questionNumber": 2
   },
   {
     "id": "transport-multiplexing-udp",
@@ -224,6 +482,106 @@
     ]
   },
   {
+    "id": "exam-dns",
+    "module": 5,
+    "weeks": [
+      18
+    ],
+    "title": "DNS: полный ответ по билету",
+    "summary": "Иерархия, рекурсия и итерация, записи, кеш, трассировка запроса.",
+    "minutes": 7,
+    "lectures": [
+      {
+        "number": 3,
+        "start": 0,
+        "end": 2100
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 1,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-http",
+    "module": 5,
+    "weeks": [
+      19
+    ],
+    "title": "HTTP: методы, stateless и сессии",
+    "summary": "Запрос и ответ, GET/POST, cookie и серверное состояние.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 2,
+        "start": 1450,
+        "end": 3400
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 3,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-email",
+    "module": 5,
+    "weeks": [
+      20
+    ],
+    "title": "Электронная почта: SMTP, IMAP и POP3",
+    "summary": "Путь письма, очереди, получение сообщений и MIME.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 2,
+        "start": 4500,
+        "end": 5250
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 5,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-cdn",
+    "module": 5,
+    "weeks": [
+      19
+    ],
+    "title": "CDN и доставка видео",
+    "summary": "Распределённые копии, DNS-выбор узла, сегменты и адаптивный битрейт.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 3,
+        "start": 3900,
+        "end": 4500
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 9,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-p2p",
+    "module": 5,
+    "weeks": [
+      18
+    ],
+    "title": "P2P: BitTorrent и сравнение с сервером",
+    "summary": "Рои, трекеры, распределение блоков и масштабирование.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 3,
+        "start": 2700,
+        "end": 3600
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 12,
+    "questionNumber": 2
+  },
+  {
     "id": "dns-hierarchy-resolution",
     "module": 5,
     "weeks": [
@@ -258,23 +616,6 @@
     ]
   },
   {
-    "id": "http-request-response",
-    "module": 5,
-    "weeks": [
-      19
-    ],
-    "title": "HTTP: запрос, ответ и время загрузки",
-    "summary": "Как прочитать сообщение HTTP и почему RTT, соединения и состояние влияют на веб-приложение.",
-    "minutes": 4,
-    "lectures": [
-      {
-        "number": 2,
-        "start": 1450,
-        "end": 2700
-      }
-    ]
-  },
-  {
     "id": "http-cookies-cache",
     "module": 5,
     "weeks": [
@@ -288,6 +629,23 @@
         "number": 2,
         "start": 2850,
         "end": 4500
+      }
+    ]
+  },
+  {
+    "id": "http-request-response",
+    "module": 5,
+    "weeks": [
+      19
+    ],
+    "title": "HTTP: запрос, ответ и время загрузки",
+    "summary": "Как прочитать сообщение HTTP и почему RTT, соединения и состояние влияют на веб-приложение.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 2,
+        "start": 1450,
+        "end": 2700
       }
     ]
   },
@@ -307,6 +665,26 @@
         "end": 5250
       }
     ]
+  },
+  {
+    "id": "exam-routing-algorithms",
+    "module": 6,
+    "weeks": [
+      21,
+      22
+    ],
+    "title": "RIP и OSPF: два способа найти путь",
+    "summary": "Distance Vector, Link State, сходимость, петли и масштаб.",
+    "minutes": 6,
+    "lectures": [],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 5",
+      "John T. Moy, гл. 2 и 4"
+    ],
+    "basis": "books",
+    "ticketNumber": 3,
+    "questionNumber": 2
   },
   {
     "id": "routing-algorithms",
@@ -342,6 +720,26 @@
     "lectures": []
   },
   {
+    "id": "exam-bgp",
+    "module": 7,
+    "weeks": [
+      26,
+      27
+    ],
+    "title": "BGP: AS и AS_PATH",
+    "summary": "Междоменная достижимость, предотвращение петель и политика.",
+    "minutes": 6,
+    "lectures": [],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 5",
+      "Jeff Doyle, Routing TCP/IP II, гл. 1–6"
+    ],
+    "basis": "books",
+    "ticketNumber": 7,
+    "questionNumber": 1
+  },
+  {
     "id": "bgp-as-path",
     "module": 7,
     "weeks": [
@@ -374,6 +772,110 @@
       "Kurose & Ross, Computer Networking, гл. 5"
     ],
     "lectures": []
+  },
+  {
+    "id": "exam-public-key",
+    "module": 8,
+    "weeks": [
+      32
+    ],
+    "title": "Открытый ключ: шифрование и подлинность",
+    "summary": "Пары ключей, обмен секретом, подпись, сертификат и пример TLS.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 10,
+        "start": 1200,
+        "end": 3000
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 2,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-tls",
+    "module": 8,
+    "weeks": [
+      33
+    ],
+    "title": "TLS: защищённое соединение",
+    "summary": "Место в стеке, handshake, сертификат, ключи и защита данных.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 10,
+        "start": 3000,
+        "end": 3780
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 7,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-ids-firewall",
+    "module": 8,
+    "weeks": [
+      35
+    ],
+    "title": "Firewall и IDS: сеть и хост",
+    "summary": "Фильтрация, состояние соединения, наблюдение и размещение сенсоров.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 11,
+        "start": 3150,
+        "end": 4020
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 10,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-ipsec",
+    "module": 8,
+    "weeks": [
+      34
+    ],
+    "title": "IPsec: транспорт, туннель, AH и ESP",
+    "summary": "Security Association, режимы, защита пакетов и IKE.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 11,
+        "start": 0,
+        "end": 1500
+      }
+    ],
+    "ticketGuide": true,
+    "ticketNumber": 13,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-wifi-security",
+    "module": 8,
+    "weeks": [
+      34
+    ],
+    "title": "WEP, WPA, WPA2 и WPA3",
+    "summary": "Эволюция защиты Wi-Fi и причины слабости WEP.",
+    "minutes": 7,
+    "lectures": [
+      {
+        "number": 11,
+        "start": 1800,
+        "end": 2700
+      }
+    ],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 8"
+    ],
+    "basis": "mixed",
+    "ticketNumber": 14,
+    "questionNumber": 1
   },
   {
     "id": "security-threat-model",
@@ -480,6 +982,170 @@
     ]
   },
   {
+    "id": "exam-wifi-architecture",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Wi-Fi: AP, BSS и ESS",
+    "summary": "Ассоциация, базовый набор обслуживания и расширенная сеть.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 1500,
+        "end": 2400
+      }
+    ],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 7"
+    ],
+    "basis": "mixed",
+    "ticketNumber": 4,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-mobile-ip",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Mobile IP и треугольная маршрутизация",
+    "summary": "Домашняя сеть, care-of address, агенты и оптимизация пути.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 9,
+        "start": 120,
+        "end": 1300
+      }
+    ],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 7"
+    ],
+    "basis": "mixed",
+    "ticketNumber": 8,
+    "questionNumber": 1
+  },
+  {
+    "id": "exam-4g-5g",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "4G LTE и 5G Core",
+    "summary": "EPC, сервисная архитектура, управление и пользовательский трафик.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 3000,
+        "end": 5370
+      }
+    ],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 7"
+    ],
+    "basis": "mixed",
+    "ticketNumber": 11,
+    "questionNumber": 2
+  },
+  {
+    "id": "exam-sdn",
+    "module": 9,
+    "weeks": [
+      38
+    ],
+    "title": "SDN: данные, управление, контроллер",
+    "summary": "Разделение плоскостей, программирование правил и отказоустойчивость.",
+    "minutes": 6,
+    "lectures": [
+      {
+        "number": 7,
+        "start": 3600,
+        "end": 3900
+      }
+    ],
+    "ticketGuide": true,
+    "books": [
+      "Kurose & Ross, гл. 5"
+    ],
+    "basis": "mixed",
+    "ticketNumber": 11,
+    "questionNumber": 1
+  },
+  {
+    "id": "mobile-core",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Внутри 4G: базовая станция и пакетное ядро",
+    "summary": "Роли UE, eNodeB, MME, HSS и шлюзов в доставке мобильного IP-трафика.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 3000,
+        "end": 3900
+      }
+    ]
+  },
+  {
+    "id": "mobile-handover",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Туннели и handover в мобильной сети",
+    "summary": "Путь пакета через мобильное ядро, непрямая маршрутизация и переключение между базовыми станциями.",
+    "minutes": 5,
+    "lectures": [
+      {
+        "number": 9,
+        "start": 780,
+        "end": 1543
+      }
+    ]
+  },
+  {
+    "id": "mobile-network-roaming",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Роуминг: домашняя и посещаемая сети",
+    "summary": "Как абонент сохраняет идентичность при переходе к другому оператору и как сеть находит его текущее положение.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 9,
+        "start": 0,
+        "end": 780
+      }
+    ]
+  },
+  {
+    "id": "wifi-association",
+    "module": 9,
+    "weeks": [
+      36
+    ],
+    "title": "Как устройство находит сеть Wi-Fi",
+    "summary": "Beacon, пассивное и активное сканирование, ассоциация и получение IP-адреса.",
+    "minutes": 4,
+    "lectures": [
+      {
+        "number": 8,
+        "start": 1800,
+        "end": 2100
+      }
+    ]
+  },
+  {
     "id": "wifi-medium-access",
     "module": 9,
     "weeks": [
@@ -502,74 +1168,6 @@
     ]
   },
   {
-    "id": "wifi-association",
-    "module": 9,
-    "weeks": [
-      36
-    ],
-    "title": "Как устройство находит сеть Wi-Fi",
-    "summary": "Beacon, пассивное и активное сканирование, ассоциация и получение IP-адреса.",
-    "minutes": 4,
-    "lectures": [
-      {
-        "number": 8,
-        "start": 1800,
-        "end": 2100
-      }
-    ]
-  },
-  {
-    "id": "mobile-core",
-    "module": 9,
-    "weeks": [
-      36
-    ],
-    "title": "Внутри 4G: базовая станция и пакетное ядро",
-    "summary": "Роли UE, eNodeB, MME, HSS и шлюзов в доставке мобильного IP-трафика.",
-    "minutes": 4,
-    "lectures": [
-      {
-        "number": 8,
-        "start": 3000,
-        "end": 3900
-      }
-    ]
-  },
-  {
-    "id": "mobile-network-roaming",
-    "module": 9,
-    "weeks": [
-      36
-    ],
-    "title": "Роуминг: домашняя и посещаемая сети",
-    "summary": "Как абонент сохраняет идентичность при переходе к другому оператору и как сеть находит его текущее положение.",
-    "minutes": 4,
-    "lectures": [
-      {
-        "number": 9,
-        "start": 0,
-        "end": 780
-      }
-    ]
-  },
-  {
-    "id": "mobile-handover",
-    "module": 9,
-    "weeks": [
-      36
-    ],
-    "title": "Туннели и handover в мобильной сети",
-    "summary": "Путь пакета через мобильное ядро, непрямая маршрутизация и переключение между базовыми станциями.",
-    "minutes": 5,
-    "lectures": [
-      {
-        "number": 9,
-        "start": 780,
-        "end": 1543
-      }
-    ]
-  },
-  {
     "id": "video-streaming-buffer",
     "module": 9,
     "weeks": [
@@ -587,19 +1185,19 @@
     ]
   },
   {
-    "id": "snmp-observability",
+    "id": "mpls-labels",
     "module": 9,
     "weeks": [
       38
     ],
-    "title": "SNMP: наблюдаем сеть через агента и MIB",
-    "summary": "Управляющий сервер, опрос, traps и иерархические идентификаторы параметров.",
+    "title": "MPLS: пересылка по меткам",
+    "summary": "Положение между L2 и L3, стек меток, сервисы и управление путём трафика.",
     "minutes": 4,
     "lectures": [
       {
-        "number": 6,
-        "start": 180,
-        "end": 840
+        "number": 7,
+        "start": 1050,
+        "end": 2400
       }
     ]
   },
@@ -621,19 +1219,19 @@
     ]
   },
   {
-    "id": "mpls-labels",
+    "id": "snmp-observability",
     "module": 9,
     "weeks": [
       38
     ],
-    "title": "MPLS: пересылка по меткам",
-    "summary": "Положение между L2 и L3, стек меток, сервисы и управление путём трафика.",
+    "title": "SNMP: наблюдаем сеть через агента и MIB",
+    "summary": "Управляющий сервер, опрос, traps и иерархические идентификаторы параметров.",
     "minutes": 4,
     "lectures": [
       {
-        "number": 7,
-        "start": 1050,
-        "end": 2400
+        "number": 6,
+        "start": 180,
+        "end": 840
       }
     ]
   },
